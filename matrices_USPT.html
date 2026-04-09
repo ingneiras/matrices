@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrices – Matemática 1 | USP-T</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --usp-purple: #5b2d8e;
+    --usp-purple-dark: #3d1a6e;
+    --usp-purple-light: #7c4bb5;
+    --usp-gold: #b8860b;
+    --usp-gold-light: #f5c842;
+    --bg: #f4f2f9;
+    --bg2: #ece8f5;
+    --bg3: #e2ddf0;
+    --surface: #ffffff;
+    --text: #1a0f2e;
+    --text-muted: #4a3a6e;
+    --accent: #5b2d8e;
+    --green: #166534;
+    --red: #991b1b;
+    --cyan: #1e5a8e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 17px;
+  }
+
+  /* ── FONDO CLARO PROYECTOR ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 40% at 5% 10%, rgba(91,45,142,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 95% 90%, rgba(91,45,142,0.05) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* borde superior decorativo */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--usp-purple-dark), var(--usp-purple-light), var(--usp-gold-light));
+    z-index: 100;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 40px 0 24px;
+    border-bottom: 2px solid rgba(91,45,142,0.25);
+    margin-bottom: 48px;
+  }
+
+  .logo-uspt {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .header-text h1 span {
+    color: var(--usp-gold);
+  }
+
+  .header-text p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--usp-purple);
+    color: var(--usp-gold);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+
+  /* ── SECCIÓN ── */
+  section {
+    margin-bottom: 56px;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--usp-gold);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-title span { color: var(--accent); }
+
+  .lead {
+    font-size: 1.0rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid rgba(91,45,142,0.18);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(91,45,142,0.10);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--usp-purple), var(--accent), var(--usp-gold));
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ── ESCENARIO MOTIVACIONAL ── */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 600px) {
+    .scenario-grid { grid-template-columns: 1fr; }
+  }
+
+  .scenario-box {
+    background: var(--bg2);
+    border: 1px solid rgba(91,45,142,0.18);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 6px rgba(91,45,142,0.07);
+  }
+
+  .scenario-box h4 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--usp-gold);
+    margin-bottom: 12px;
+  }
+
+  /* ── TABLA MATRICIAL ── */
+  .matrix-table-wrap {
+    overflow-x: auto;
+    margin: 8px 0;
+  }
+
+  table.mtx {
+    border-collapse: collapse;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.92rem;
+    width: 100%;
+  }
+
+  table.mtx th {
+    background: var(--usp-purple);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 8px 14px;
+    text-align: center;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+
+  table.mtx td {
+    padding: 9px 14px;
+    text-align: center;
+    border: 1px solid rgba(91,45,142,0.15);
+    color: var(--text);
+    transition: background 0.25s;
+    font-weight: 500;
+  }
+
+  table.mtx tr:hover td { background: rgba(91,45,142,0.07); }
+
+  table.mtx td.highlight {
+    color: var(--usp-purple);
+    font-weight: 700;
+  }
+
+  /* ── NOTACIÓN MATRICIAL ── */
+  .matrix-notation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .mat-block {
+    text-align: center;
+  }
+
+  .mat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .mat-box {
+    display: inline-block;
+    border-left: 3px solid var(--usp-purple);
+    border-right: 3px solid var(--usp-purple);
+    padding: 10px 18px;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text);
+    background: var(--surface);
+    box-shadow: 0 1px 6px rgba(91,45,142,0.08);
+  }
+
+  .mat-box::before, .mat-box::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 3px;
+    background: var(--usp-purple);
+  }
+  .mat-box::before { top: 0; left: -3px; }
+  .mat-box::after  { bottom: 0; right: -3px; }
+
+  .mat-op {
+    font-size: 2rem;
+    color: var(--usp-purple);
+    font-weight: 700;
+    align-self: center;
+  }
+
+  .mat-result .mat-box {
+    border-color: var(--usp-gold);
+    color: var(--usp-purple-dark);
+    font-weight: 700;
+    background: #fffbea;
+  }
+  .mat-result .mat-box::before,
+  .mat-result .mat-box::after { background: var(--usp-gold); }
+
+  /* ── INTERACTIVO: CALCULADORA ── */
+  .calc-area {
+    background: var(--surface);
+    border: 1px solid rgba(91,45,142,0.2);
+    border-radius: 14px;
+    padding: 28px;
+    margin-top: 24px;
+    box-shadow: 0 2px 12px rgba(91,45,142,0.08);
+  }
+
+  .calc-area h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--usp-purple-dark);
+    margin-bottom: 6px;
+  }
+
+  .calc-area > p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .inputs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 580px) {
+    .inputs-grid { grid-template-columns: 1fr; }
+  }
+
+  .input-mat label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .mat-input-grid {
+    display: grid;
+    gap: 6px;
+  }
+
+  .mat-input-grid input {
+    width: 100%;
+    background: var(--bg2);
+    border: 2px solid rgba(91,45,142,0.25);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    padding: 8px 10px;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    font-weight: 600;
+  }
+
+  .mat-input-grid input:focus {
+    border-color: var(--usp-purple);
+    box-shadow: 0 0 0 3px rgba(91,45,142,0.15);
+  }
+
+  .row-inputs { display: flex; gap: 6px; }
+
+  .btn-calc {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--usp-purple), var(--usp-purple-light));
+    color: var(--usp-gold);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-bottom: 20px;
+  }
+
+  .btn-calc:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(91,45,142,0.5);
+  }
+
+  .btn-calc:active { transform: translateY(0); }
+
+  .result-area {
+    background: #fffbea;
+    border: 2px solid var(--usp-gold-light);
+    border-radius: 10px;
+    padding: 18px 22px;
+    min-height: 60px;
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    display: none;
+  }
+
+  .result-area.show { display: block; }
+
+  .result-area .res-label {
+    font-size: 0.75rem;
+    color: var(--usp-purple-dark);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+  }
+
+  .result-area .res-mat {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .res-cell {
+    line-height: 2;
+    color: var(--text);
+  }
+
+  .res-cell .val { color: var(--usp-purple-dark); font-weight: 700; }
+
+  .step-list {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(91,45,142,0.15);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .step-list .step-line { margin-bottom: 4px; }
+  .step-list .step-line span { color: var(--usp-purple); font-weight: 700; }
+
+  /* ── TIPOS DE MATRICES ── */
+  .tipos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .tipo-card {
+    background: var(--surface);
+    border: 2px solid rgba(91,45,142,0.15);
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 6px rgba(91,45,142,0.06);
+  }
+
+  .tipo-card:hover {
+    border-color: var(--usp-purple-light);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(91,45,142,0.12);
+  }
+
+  .tipo-card.active {
+    border-color: var(--usp-purple);
+    background: rgba(91,45,142,0.05);
+  }
+
+  .tipo-card .tipo-name {
+    font-weight: 700;
+    color: var(--usp-purple-dark);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  .tipo-card .tipo-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .tipo-card .tipo-mat {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--usp-purple);
+    line-height: 1.8;
+    font-weight: 500;
+    white-space: pre;
+  }
+
+  #tipo-detail {
+    background: #f0ebfa;
+    border: 2px solid rgba(91,45,142,0.25);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 16px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  #tipo-detail.show { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  #tipo-detail h4 {
+    color: var(--usp-purple-dark);
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  #tipo-detail p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  #tipo-detail .ejemplo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--usp-purple);
+    margin-top: 10px;
+    line-height: 1.9;
+    font-weight: 500;
+    white-space: pre;
+  }
+
+  /* ── OPERACIONES ── */
+  .op-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .op-tab {
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 2px solid rgba(91,45,142,0.25);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .op-tab:hover { border-color: var(--usp-purple); color: var(--usp-purple); }
+
+  .op-tab.active {
+    background: var(--usp-purple);
+    border-color: var(--usp-purple);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .op-content { display: none; animation: fadeIn 0.3s ease; }
+  .op-content.show { display: block; }
+
+  /* ── FORMULA BOX ── */
+  .formula-box {
+    background: #f0ebfa;
+    border-left: 5px solid var(--usp-purple);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--usp-purple-dark);
+    margin: 14px 0;
+    line-height: 1.9;
+    font-weight: 500;
+  }
+
+  /* ── EJEMPLO PASO A PASO ── */
+  .paso {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+
+  .paso-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--usp-purple);
+    color: var(--usp-gold);
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .paso-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .paso-text strong { color: var(--text); }
+  .paso-text code {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--cyan);
+    background: rgba(103,232,249,0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 0 16px;
+    border-top: 1px solid rgba(91,45,142,0.3);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  footer strong { color: var(--usp-purple-light); }
+
+  /* ── NAV ÍNDICE ── */
+  .toc {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .toc a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--surface);
+    border: 2px solid rgba(91,45,142,0.18);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 1px 4px rgba(91,45,142,0.06);
+  }
+
+  .toc a:hover {
+    border-color: var(--usp-purple);
+    color: var(--usp-purple);
+    background: rgba(91,45,142,0.05);
+  }
+
+  .toc a .num {
+    color: var(--usp-purple);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(91,45,142,0.08), rgba(91,45,142,0.03));
+    border: 2px solid rgba(91,45,142,0.2);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .highlight-box .icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .highlight-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--usp-purple-dark);
+    margin-bottom: 8px;
+  }
+
+  .highlight-box p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .highlight-box p strong { color: var(--text); }
+
+  /* animación entrada secciones */
+  section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  section.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <!-- Logo USP-T inline SVG simplificado -->
+    <svg class="logo-uspt" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="#5b2d8e" stroke="#f5c842" stroke-width="2"/>
+      <text x="50" y="44" text-anchor="middle" font-family="serif" font-weight="900" font-size="22" fill="white">USP</text>
+      <text x="50" y="63" text-anchor="middle" font-family="serif" font-weight="900" font-size="14" fill="#f5c842">·T</text>
+      <text x="50" y="78" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.7)">TUCUMÁN</text>
+    </svg>
+    <div class="header-text">
+      <h1>Matrices — <span>Álgebra Lineal</span></h1>
+      <p>Matemática 1 · Contador Público · 1er Cuatrimestre 2025</p>
+      <span class="badge">Unidad II · Material Interactivo</span>
+    </div>
+  </header>
+
+  <!-- ÍNDICE -->
+  <nav class="toc">
+    <a href="#motivacion"><span class="num">01</span> Introducción</a>
+    <a href="#concepto"><span class="num">02</span> Concepto y notación</a>
+    <a href="#tipos"><span class="num">03</span> Tipos de matrices</a>
+    <a href="#operaciones"><span class="num">04</span> Operaciones</a>
+    <a href="#calculadora"><span class="num">05</span> Calculadora</a>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- 01 MOTIVACIÓN -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="motivacion">
+    <div class="section-label">01 · Introducción</div>
+    <h2 class="section-title">¿Por qué un contador <span>necesita</span> matrices?</h2>
+    <p class="lead">Antes de definir qué es una matriz, veamos un problema real. Una empresa vende tres productos en dos sucursales. El gerente necesita calcular los ingresos totales.</p>
+
+    <div class="highlight-box">
+      <div class="icon">🏪</div>
+      <h4>Escenario: Distribuidora "El Norte S.R.L."</h4>
+      <p>Dos sucursales (Tucumán y Salta) venden tres productos (Harina, Azúcar, Aceite). Los <strong>precios</strong> y las <strong>cantidades vendidas</strong> están en tablas separadas. ¿Cómo calcular el ingreso de cada sucursal de forma ordenada y rápida?</p>
+    </div>
+
+    <div class="scenario-grid">
+      <div class="scenario-box">
+        <h4>📦 Cantidades vendidas</h4>
+        <div class="matrix-table-wrap">
+          <table class="mtx">
+            <thead>
+              <tr><th></th><th>Harina (kg)</th><th>Azúcar (kg)</th><th>Aceite (lt)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Tucumán</b></td><td>200</td><td>150</td><td>80</td></tr>
+              <tr><td><b>Salta</b></td><td>120</td><td>200</td><td>60</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="scenario-box">
+        <h4>💲 Precios unitarios (en $)</h4>
+        <div class="matrix-table-wrap">
+          <table class="mtx">
+            <thead>
+              <tr><th>Producto</th><th>Precio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Harina</td><td class="highlight">$450</td></tr>
+              <tr><td>Azúcar</td><td class="highlight">$380</td></tr>
+              <tr><td>Aceite</td><td class="highlight">$620</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Estas tablas <em>son</em> matrices</h3>
+      <p>La tabla de cantidades es una <strong>matriz 2×3</strong> (2 filas = sucursales, 3 columnas = productos). La tabla de precios es una <strong>matriz 3×1</strong>. Multiplicarlas nos da los ingresos totales por sucursal — exactamente lo que necesita el contador.</p>
+    </div>
+
+    <!-- NOTACIÓN FORMAL -->
+    <div class="matrix-notation">
+      <div class="mat-block mat-a">
+        <div class="mat-label">Cantidades <b>C</b> (2×3)</div>
+        <div class="mat-box">
+          200 &nbsp; 150 &nbsp; 80<br>
+          120 &nbsp; 200 &nbsp; 60
+        </div>
+      </div>
+      <div class="mat-op">×</div>
+      <div class="mat-block mat-b">
+        <div class="mat-label">Precios <b>P</b> (3×1)</div>
+        <div class="mat-box">
+          450<br>380<br>620
+        </div>
+      </div>
+      <div class="mat-op">=</div>
+      <div class="mat-block mat-result">
+        <div class="mat-label">Ingresos <b>I</b> (2×1)</div>
+        <div class="mat-box">
+          ?<br>?
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Cálculo manual (para verificar)</h3>
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <div class="paso-text">
+          <strong>Ingreso Tucumán</strong> = 200×450 + 150×380 + 80×620<br>
+          = 90.000 + 57.000 + 49.600 = <code>$196.600</code>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <div class="paso-text">
+          <strong>Ingreso Salta</strong> = 120×450 + 200×380 + 60×620<br>
+          = 54.000 + 76.000 + 37.200 = <code>$167.200</code>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <div class="paso-text">
+          Resultado: <code>I = [196.600 ; 167.200]</code> — una <strong>matriz columna</strong> con los ingresos de cada sucursal.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- 02 CONCEPTO -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="concepto">
+    <div class="section-label">02 · Concepto</div>
+    <h2 class="section-title">Definición y <span>notación</span></h2>
+    <p class="lead">Una matriz es un arreglo rectangular de números dispuestos en filas y columnas. Se designa con letras mayúsculas y sus elementos con la letra minúscula y subíndices.</p>
+
+    <div class="card">
+      <h3>Notación formal</h3>
+      <div class="formula-box">
+        A = [a<sub>ij</sub>]<sub>m×n</sub><br><br>
+        — m = número de filas<br>
+        — n = número de columnas<br>
+        — a<sub>ij</sub> = elemento de la fila i, columna j
+      </div>
+      <p>Una matriz de <strong>m filas</strong> y <strong>n columnas</strong> se dice de orden <strong>m × n</strong>. El elemento a<sub>23</sub> está en la fila 2, columna 3.</p>
+    </div>
+
+    <div class="card">
+      <h3>Ejemplo concreto: matriz 3 × 4</h3>
+      <div class="matrix-notation" style="justify-content:flex-start;">
+        <div class="mat-block">
+          <div class="mat-label">A (3×4)</div>
+          <div class="mat-box" style="font-size:0.85rem; line-height:2.2;">
+            &nbsp;5 &nbsp;&nbsp; 2 &nbsp;&nbsp; -1 &nbsp;&nbsp; 7&nbsp;<br>
+            &nbsp;0 &nbsp;&nbsp; 3 &nbsp;&nbsp;&nbsp; 8 &nbsp;&nbsp; -4&nbsp;<br>
+            &nbsp;-2 &nbsp; 6 &nbsp;&nbsp;&nbsp; 1 &nbsp;&nbsp;&nbsp; 0&nbsp;
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:14px; font-size:0.9rem; color:var(--text-muted);">
+        Aquí <strong>a<sub>12</sub> = 2</strong> (fila 1, col 2) · <strong>a<sub>23</sub> = 8</strong> (fila 2, col 3) · <strong>a<sub>31</sub> = −2</strong> (fila 3, col 1)
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- 03 TIPOS -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="tipos">
+    <div class="section-label">03 · Tipos</div>
+    <h2 class="section-title">Tipos <span>especiales</span> de matrices</h2>
+    <p class="lead">Tocá cada tipo para ver su definición y ejemplo.</p>
+
+    <div class="tipos-grid" id="tiposGrid">
+      <!-- generados por JS -->
+    </div>
+    <div id="tipo-detail"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- 04 OPERACIONES -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="operaciones">
+    <div class="section-label">04 · Operaciones</div>
+    <h2 class="section-title">Operaciones <span>básicas</span></h2>
+
+    <div class="op-tabs">
+      <button class="op-tab active" onclick="showOp('suma')">Suma / Resta</button>
+      <button class="op-tab" onclick="showOp('escalar')">Producto escalar</button>
+      <button class="op-tab" onclick="showOp('producto')">Producto matricial</button>
+      <button class="op-tab" onclick="showOp('transpuesta')">Transpuesta</button>
+    </div>
+
+    <!-- SUMA -->
+    <div class="op-content show" id="op-suma">
+      <div class="card">
+        <h3>Suma de matrices</h3>
+        <p>Solo se pueden sumar matrices del <strong>mismo orden</strong>. Se suman los elementos que ocupan la misma posición.</p>
+        <div class="formula-box">
+          (A + B)<sub>ij</sub> = a<sub>ij</sub> + b<sub>ij</sub>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ejemplo: A + B (2×2)</h3>
+        <div class="matrix-notation">
+          <div class="mat-block">
+            <div class="mat-label">A</div>
+            <div class="mat-box">3 &nbsp; 1<br>-2 &nbsp; 5</div>
+          </div>
+          <div class="mat-op">+</div>
+          <div class="mat-block">
+            <div class="mat-label">B</div>
+            <div class="mat-box">1 &nbsp; 4<br>3 &nbsp; -1</div>
+          </div>
+          <div class="mat-op">=</div>
+          <div class="mat-block mat-result">
+            <div class="mat-label">A + B</div>
+            <div class="mat-box">4 &nbsp; 5<br>1 &nbsp; 4</div>
+          </div>
+        </div>
+        <div class="paso" style="margin-top:14px;">
+          <div class="paso-num">!</div>
+          <div class="paso-text">Posición (1,1): <code>3+1=4</code> · (1,2): <code>1+4=5</code> · (2,1): <code>-2+3=1</code> · (2,2): <code>5+(-1)=4</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESCALAR -->
+    <div class="op-content" id="op-escalar">
+      <div class="card">
+        <h3>Producto por un escalar</h3>
+        <p>Multiplicar una matriz por un número real (escalar) multiplica <strong>todos sus elementos</strong> por ese número.</p>
+        <div class="formula-box">
+          (k · A)<sub>ij</sub> = k · a<sub>ij</sub>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ejemplo: 3 · A</h3>
+        <div class="matrix-notation">
+          <div class="mat-block">
+            <div class="mat-label">k = 3</div>
+            <div class="mat-box" style="border:none; font-size:1.8rem; color:var(--usp-gold);">3</div>
+          </div>
+          <div class="mat-op">·</div>
+          <div class="mat-block">
+            <div class="mat-label">A</div>
+            <div class="mat-box">2 &nbsp; -1<br>0 &nbsp;&nbsp; 4</div>
+          </div>
+          <div class="mat-op">=</div>
+          <div class="mat-block mat-result">
+            <div class="mat-label">3A</div>
+            <div class="mat-box">6 &nbsp; -3<br>0 &nbsp; 12</div>
+          </div>
+        </div>
+        <div class="paso" style="margin-top:14px;">
+          <div class="paso-num">!</div>
+          <div class="paso-text"><strong>Aplicación contador:</strong> si todos los precios aumentan un 15%, la nueva matriz de precios es <code>1.15 · P</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTO MATRICIAL -->
+    <div class="op-content" id="op-producto">
+      <div class="card">
+        <h3>Producto matricial</h3>
+        <p>Para multiplicar A·B: el <strong>número de columnas de A</strong> debe ser igual al <strong>número de filas de B</strong>. El resultado C = A·B tiene las filas de A y las columnas de B.</p>
+        <div class="formula-box">
+          A (m×p) · B (p×n) = C (m×n)<br><br>
+          c<sub>ij</sub> = Σ a<sub>ik</sub> · b<sub>kj</sub> &nbsp; (k=1..p)
+        </div>
+        <div class="paso" style="margin-top:12px;">
+          <div class="paso-num">⚠</div>
+          <div class="paso-text">El producto matricial <strong>no es conmutativo</strong>: A·B ≠ B·A en general.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ejemplo: A (2×3) · B (3×2)</h3>
+        <div class="matrix-notation">
+          <div class="mat-block">
+            <div class="mat-label">A (2×3)</div>
+            <div class="mat-box" style="font-size:0.88rem; line-height:2.2;">1 &nbsp; 2 &nbsp; 3<br>4 &nbsp; 5 &nbsp; 6</div>
+          </div>
+          <div class="mat-op">·</div>
+          <div class="mat-block">
+            <div class="mat-label">B (3×2)</div>
+            <div class="mat-box" style="font-size:0.88rem; line-height:2.2;">7 &nbsp; 8<br>9 &nbsp; 10<br>11 &nbsp; 12</div>
+          </div>
+          <div class="mat-op">=</div>
+          <div class="mat-block mat-result">
+            <div class="mat-label">C (2×2)</div>
+            <div class="mat-box" style="font-size:0.88rem; line-height:2.2;">58 &nbsp; 64<br>139 &nbsp; 154</div>
+          </div>
+        </div>
+        <div class="paso" style="margin-top:14px;">
+          <div class="paso-num">1</div>
+          <div class="paso-text">c<sub>11</sub> = 1·7 + 2·9 + 3·11 = 7 + 18 + 33 = <code>58</code></div>
+        </div>
+        <div class="paso">
+          <div class="paso-num">2</div>
+          <div class="paso-text">c<sub>12</sub> = 1·8 + 2·10 + 3·12 = 8 + 20 + 36 = <code>64</code></div>
+        </div>
+        <div class="paso">
+          <div class="paso-num">3</div>
+          <div class="paso-text">c<sub>21</sub> = 4·7 + 5·9 + 6·11 = 28 + 45 + 66 = <code>139</code></div>
+        </div>
+        <div class="paso">
+          <div class="paso-num">4</div>
+          <div class="paso-text">c<sub>22</sub> = 4·8 + 5·10 + 6·12 = 32 + 50 + 72 = <code>154</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSPUESTA -->
+    <div class="op-content" id="op-transpuesta">
+      <div class="card">
+        <h3>Matriz transpuesta</h3>
+        <p>La transpuesta de A (notación: A<sup>T</sup> o A') se obtiene intercambiando filas por columnas. Si A es m×n, entonces A<sup>T</sup> es n×m.</p>
+        <div class="formula-box">
+          (A<sup>T</sup>)<sub>ij</sub> = a<sub>ji</sub>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ejemplo</h3>
+        <div class="matrix-notation">
+          <div class="mat-block">
+            <div class="mat-label">A (2×3)</div>
+            <div class="mat-box" style="font-size:0.88rem; line-height:2.2;">1 &nbsp; 2 &nbsp; 3<br>4 &nbsp; 5 &nbsp; 6</div>
+          </div>
+          <div class="mat-op">→</div>
+          <div class="mat-block mat-result">
+            <div class="mat-label">A<sup>T</sup> (3×2)</div>
+            <div class="mat-box" style="font-size:0.88rem; line-height:2.2;">1 &nbsp; 4<br>2 &nbsp; 5<br>3 &nbsp; 6</div>
+          </div>
+        </div>
+        <div class="paso" style="margin-top:14px;">
+          <div class="paso-num">!</div>
+          <div class="paso-text"><strong>Aplicación:</strong> si tenemos datos por filas de sucursales, la transpuesta los reorganiza por columnas de productos — útil para cruzar con otras tablas.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- 05 CALCULADORA -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="calculadora">
+    <div class="section-label">05 · Práctica</div>
+    <h2 class="section-title">Calculadora de <span>producto matricial</span></h2>
+    <p class="lead">Ingresá dos matrices 2×2 y verificá el resultado paso a paso.</p>
+
+    <div class="calc-area">
+      <h3>🔢 Producto A · B (2×2)</h3>
+      <p>Completá los elementos de cada matriz:</p>
+
+      <div class="inputs-grid">
+        <div class="input-mat">
+          <label>Matriz A</label>
+          <div class="mat-input-grid">
+            <div class="row-inputs">
+              <input type="number" id="a11" value="1" placeholder="a₁₁">
+              <input type="number" id="a12" value="2" placeholder="a₁₂">
+            </div>
+            <div class="row-inputs">
+              <input type="number" id="a21" value="3" placeholder="a₂₁">
+              <input type="number" id="a22" value="4" placeholder="a₂₂">
+            </div>
+          </div>
+        </div>
+        <div class="input-mat">
+          <label>Matriz B</label>
+          <div class="mat-input-grid">
+            <div class="row-inputs">
+              <input type="number" id="b11" value="5" placeholder="b₁₁">
+              <input type="number" id="b12" value="6" placeholder="b₁₂">
+            </div>
+            <div class="row-inputs">
+              <input type="number" id="b21" value="7" placeholder="b₂₁">
+              <input type="number" id="b22" value="8" placeholder="b₂₂">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-calc" onclick="calcularProducto()">▶ Calcular A · B</button>
+
+      <div class="result-area" id="resultArea">
+        <div class="res-label">Resultado C = A · B</div>
+        <div id="resultContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Material didáctico elaborado por <strong>Prof. Ing. Sergio D. Neira</strong></p>
+    <p style="margin-top:6px;">Matemática 1 (Álgebra) · Contador Público · <strong>Universidad San Pablo – Tucumán</strong></p>
+  </footer>
+
+</div><!-- /wrapper -->
+
+<script>
+// ── TIPOS DE MATRICES ──
+// Función para renderizar una matriz con paréntesis SVG
+function renderMatriz(filas, color = '#5b2d8e') {
+  const nRows = filas.length;
+  const nCols = filas[0].length;
+  const cellW = 36, cellH = 28, padX = 10, bracketW = 10;
+  const innerW = nCols * cellW;
+  const innerH = nRows * cellH;
+  const totalW = innerW + padX * 2 + bracketW * 2;
+  const totalH = innerH + 8;
+  const r = 6; // radio curva paréntesis
+
+  // Paréntesis izquierdo
+  const lx = bracketW;
+  const rx = totalW - bracketW;
+  const y0 = 4, y1 = totalH - 4;
+
+  let cells = '';
+  filas.forEach((fila, ri) => {
+    fila.forEach((val, ci) => {
+      const cx = bracketW + padX + ci * cellW + cellW / 2;
+      const cy = 4 + ri * cellH + cellH / 2 + 4;
+      cells += `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle"
+        font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="${color}">${val}</text>`;
+    });
+  });
+
+  return `<svg viewBox="0 0 ${totalW} ${totalH}" width="${totalW}" height="${totalH}" xmlns="http://www.w3.org/2000/svg">
+    <!-- paréntesis izquierdo -->
+    <path d="M${lx + r} ${y0} Q${lx - r} ${y0} ${lx - r} ${y0 + r} L${lx - r} ${y1 - r} Q${lx - r} ${y1} ${lx + r} ${y1}"
+      fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+    <!-- paréntesis derecho -->
+    <path d="M${rx - r} ${y0} Q${rx + r} ${y0} ${rx + r} ${y0 + r} L${rx + r} ${y1 - r} Q${rx + r} ${y1} ${rx - r} ${y1}"
+      fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+    ${cells}
+  </svg>`;
+}
+
+const tipos = [
+  {
+    name: "Cuadrada",
+    desc: "Mismo número de filas y columnas (m = n).",
+    mat: [["2","-1","3"],["0","5","1"],["4","2","-3"]],
+    detail: "Se dice que es de orden n. Sus elementos a₁₁, a₂₂, a₃₃... forman la diagonal principal.",
+    etiqueta: "A (3×3)",
+    ejemplo: [["2","-1","3"],["0","5","1"],["4","2","-3"]]
+  },
+  {
+    name: "Nula",
+    desc: "Todos sus elementos son cero.",
+    mat: [["0","0","0"],["0","0","0"]],
+    detail: "Es el elemento neutro de la suma matricial: A + 0 = A.",
+    etiqueta: "O (2×3)",
+    ejemplo: [["0","0","0"],["0","0","0"]]
+  },
+  {
+    name: "Identidad",
+    desc: "Diagonal principal = 1, resto = 0.",
+    mat: [["1","0","0"],["0","1","0"],["0","0","1"]],
+    detail: "Notación I o Iₙ. Cumple: A·I = I·A = A. Es el análogo matricial del número 1.",
+    etiqueta: "I₃",
+    ejemplo: [["1","0","0"],["0","1","0"],["0","0","1"]]
+  },
+  {
+    name: "Diagonal",
+    desc: "Solo tiene elementos no nulos en la diagonal principal.",
+    mat: [["3","0","0"],["0","-2","0"],["0","0","5"]],
+    detail: "El producto de dos matrices diagonales es diagonal. Muy frecuente en sistemas de ecuaciones desacoplados.",
+    etiqueta: "D (3×3)",
+    ejemplo: [["3","0","0"],["0","-2","0"],["0","0","5"]]
+  },
+  {
+    name: "Triangular",
+    desc: "Superior: ceros bajo la diagonal. Inferior: ceros sobre la diagonal.",
+    mat: [["1","2","3"],["0","4","5"],["0","0","6"]],
+    detail: "Fundamental en el método de Gauss. Una matriz triangular superior tiene a_{ij}=0 para i>j.",
+    etiqueta: "T superior",
+    ejemplo: [["1","2","3"],["0","4","5"],["0","0","6"]]
+  },
+  {
+    name: "Transpuesta",
+    desc: "Se obtiene intercambiando filas por columnas de A.",
+    mat: [["1","4"],["2","5"],["3","6"]],
+    detail: "Si A tiene orden m×n, entonces Aᵀ tiene orden n×m. Propiedad: (Aᵀ)ᵀ = A.",
+    etiqueta: "Aᵀ (3×2)",
+    ejemplo: [["1","4"],["2","5"],["3","6"]]
+  }
+];
+
+const grid = document.getElementById('tiposGrid');
+tipos.forEach((t, i) => {
+  const card = document.createElement('div');
+  card.className = 'tipo-card';
+  card.innerHTML = `
+    <div class="tipo-name">${t.name}</div>
+    <div class="tipo-desc">${t.desc}</div>
+    <div class="tipo-mat">${renderMatriz(t.mat)}</div>
+  `;
+  card.onclick = () => {
+    document.querySelectorAll('.tipo-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    const det = document.getElementById('tipo-detail');
+    det.innerHTML = `
+      <h4>${t.name}</h4>
+      <p>${t.detail}</p>
+      <div style="margin-top:14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span style="font-size:0.82rem; color:var(--text-muted); font-family:'DM Sans',sans-serif;">${t.etiqueta}</span>
+        ${renderMatriz(t.ejemplo, '#3d1a6e')}
+      </div>`;
+    det.classList.add('show');
+  };
+  grid.appendChild(card);
+});
+
+// ── TABS OPERACIONES ──
+function showOp(id) {
+  document.querySelectorAll('.op-content').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('.op-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('op-' + id).classList.add('show');
+  event.target.classList.add('active');
+}
+
+// ── CALCULADORA ──
+function calcularProducto() {
+  const g = id => parseFloat(document.getElementById(id).value) || 0;
+  const a11=g('a11'), a12=g('a12'), a21=g('a21'), a22=g('a22');
+  const b11=g('b11'), b12=g('b12'), b21=g('b21'), b22=g('b22');
+
+  const c11 = a11*b11 + a12*b21;
+  const c12 = a11*b12 + a12*b22;
+  const c21 = a21*b11 + a22*b21;
+  const c22 = a21*b12 + a22*b22;
+
+  const area = document.getElementById('resultArea');
+  const content = document.getElementById('resultContent');
+  area.classList.add('show');
+
+  content.innerHTML = `
+    <div class="res-mat" style="margin-bottom:16px;">
+      <div style="font-family:var(--font-mono,'DM Mono',monospace); border-left:3px solid var(--usp-gold); border-right:3px solid var(--usp-gold); padding:10px 18px; line-height:2.2;">
+        <span class="val">${c11}</span> &nbsp; <span class="val">${c12}</span><br>
+        <span class="val">${c21}</span> &nbsp; <span class="val">${c22}</span>
+      </div>
+    </div>
+    <div class="step-list">
+      <div class="step-line">c₁₁ = ${a11}·${b11} + ${a12}·${b21} = ${a11*b11} + ${a12*b21} = <span>${c11}</span></div>
+      <div class="step-line">c₁₂ = ${a11}·${b12} + ${a12}·${b22} = ${a11*b12} + ${a12*b22} = <span>${c12}</span></div>
+      <div class="step-line">c₂₁ = ${a21}·${b11} + ${a22}·${b21} = ${a21*b11} + ${a22*b21} = <span>${c21}</span></div>
+      <div class="step-line">c₂₂ = ${a21}·${b12} + ${a22}·${b22} = ${a21*b12} + ${a22*b22} = <span>${c22}</span></div>
+    </div>
+  `;
+}
+
+// ── ANIMACIÓN DE ENTRADA ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
